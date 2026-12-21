@@ -36,8 +36,6 @@ XLM.
 ### Local setup
 
 ``` bash
-npx create-next-app@latest trinity-frontend --typescript --tailwind --eslint --app --src-dir
-cd trinity-web
 npm install
 npm run dev
 ```
