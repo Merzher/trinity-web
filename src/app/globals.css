@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7fafb;
+  --foreground: #12202a;
+  --card: #ffffff;
+  --card-foreground: #12202a;
+  --muted: #e8eff2;
+  --muted-foreground: #4a5f6d;
+  --primary: #0f766e;
+  --primary-foreground: #f6fffd;
+  --secondary: #dbe7ec;
+  --secondary-foreground: #16323f;
+  --accent: #d7efe9;
+  --accent-foreground: #123b37;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #cfdde5;
+  --input: #cfdde5;
+  --ring: #0f766e;
+  --radius: 0.75rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --radius-sm: calc(var(--radius) - 0.25rem);
+  --radius-md: calc(var(--radius) - 0.125rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.25rem);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0b141a;
+    --foreground: #e8f1f4;
+    --card: #12202a;
+    --card-foreground: #e8f1f4;
+    --muted: #1a2c37;
+    --muted-foreground: #a8bcc7;
+    --primary: #2dd4bf;
+    --primary-foreground: #042f2b;
+    --secondary: #203643;
+    --secondary-foreground: #e8f1f4;
+    --accent: #163b3a;
+    --accent-foreground: #ccfbf1;
+    --destructive: #f97066;
+    --destructive-foreground: #2d0a09;
+    --border: #2a3f4d;
+    --input: #2a3f4d;
+    --ring: #5eead4;
   }
+}
+
+* {
+  border-color: var(--border);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
