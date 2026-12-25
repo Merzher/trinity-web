@@ -12,9 +12,41 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const appName = "Trinity";
+const description =
+  "Milestone-based escrow on Stellar for secure, transparent payments.";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "Trinity",
-  description: "Milestone-based escrow on Stellar.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: appName,
+    template: `%s | ${appName}`,
+  },
+  description,
+  applicationName: appName,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: appName,
+    title: appName,
+    description,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Trinity - Milestone-based escrow on Stellar",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: appName,
+    description,
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
