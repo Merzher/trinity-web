@@ -27,6 +27,10 @@ Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, Stellar Wallets
 Kit, a typed API client, and a test framework such as Vitest plus
 Playwright.
 
+Tailwind CSS v4 is configured using the CSS-first setup in
+`src/app/globals.css` (`@import "tailwindcss";`) with
+`@tailwindcss/turbopack` wired in `next.config.ts`.
+
 ### Prerequisites
 
 Node.js LTS, package manager, Git, a Stellar-compatible browser wallet,
