@@ -1,0 +1,42 @@
+"use client";
+
+import { useEffect } from "react";
+
+export default function Error({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+
+  return (
+    <div className="flex min-h-[60vh] flex-1 items-center justify-center px-6">
+      <div
+        role="alert"
+        aria-live="assertive"
+        className="max-w-md space-y-4 text-center"
+      >
+        <p className="text-sm font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          Something went wrong
+        </p>
+        <h1 className="text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+          Unable to load this page
+        </h1>
+        <p className="text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          An unexpected error occurred. Please try again.
+        </p>
+        <button
+          type="button"
+          onClick={reset}
+          className="inline-flex h-11 items-center justify-center rounded-full bg-zinc-950 px-5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200"
+        >
+          Try again
+        </button>
+      </div>
+    </div>
+  );
+}
